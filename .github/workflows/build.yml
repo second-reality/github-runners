@@ -74,7 +74,7 @@ jobs:
     runs-on: ubuntu-26.04
     steps:
       - run: sudo sed -i 's/deb$/deb deb-src/' /etc/apt/sources.list.d/ubuntu.sources
-      - run: sudo apt update && sudo apt build-dep --arch-only -y qemu
+      - run: sudo apt update && sudo apt build-dep --arch-only -y qemu && sudo apt install -y bison flex
       - run: git clone https://github.com/qemu/qemu
       - uses: owenthereal/action-upterm@v2
         with:
@@ -144,7 +144,7 @@ jobs:
     runs-on: ubuntu-26.04-arm
     steps:
       - run: sudo sed -i 's/deb$/deb deb-src/' /etc/apt/sources.list.d/ubuntu.sources
-      - run: sudo apt update && sudo apt build-dep --arch-only -y qemu
+      - run: sudo apt update && sudo apt build-dep --arch-only -y qemu && sudo apt install -y bison flex
       - run: git clone https://github.com/qemu/qemu
       - uses: owenthereal/action-upterm@v2
         with:
