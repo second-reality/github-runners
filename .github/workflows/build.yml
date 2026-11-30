@@ -16,7 +16,7 @@ jobs:
           copyback: false
           release: "15.1"
       - shell: freebsd {0}
-        run: set -ex && export IGNORE_OSVERSION=yes && pkg update && pkg install -y git gcc gmake python pkgconf pixman bison glib ninja
+        run: set -ex && export IGNORE_OSVERSION=yes && pkg update && pkg install -y git gcc gmake python pkgconf pixman bison flex glib ninja
       - shell: freebsd {0}
         run: git clone https://github.com/qemu/qemu
       - run: echo "connect with 'ssh freebsd'"
@@ -44,7 +44,7 @@ jobs:
           copyback: false
           release: "10.1"
       - shell: netbsd {0}
-        run: set -ex && pkg_add pkgin && pkgin -y install git gmake python314 pkgconf pixman bison glib ninja-build && ln -s /usr/pkg/bin/python3.14 /usr/bin/python3
+        run: set -ex && pkg_add pkgin && pkgin -y install git gmake python314 pkgconf pixman bison flex glib ninja-build && ln -s /usr/pkg/bin/python3.14 /usr/bin/python3
       - shell: netbsd {0}
         run: git clone https://github.com/qemu/qemu
       - run: echo "connect with 'ssh netbsd'"
@@ -63,7 +63,7 @@ jobs:
       - shell: openbsd {0}
         run: mv /root/ /home/ && ln -s /home/root/ /root
       - shell: openbsd {0}
-        run: set -ex && pkg_add dtc git pkgconf bzip2 xz ninja bash gmake gsed gettext-tools gnutls capstone sdl2 gtk+3 libxkbcommon zstd libslirp
+        run: set -ex && pkg_add dtc git pkgconf bzip2 xz ninja bash gmake gsed gettext-tools gnutls capstone sdl2 gtk+3 libxkbcommon zstd libslirp bison flex
       - shell: openbsd {0}
         run: git clone https://github.com/qemu/qemu
       - run: echo "connect with 'ssh openbsd'"
