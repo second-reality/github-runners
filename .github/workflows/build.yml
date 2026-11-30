@@ -20,15 +20,13 @@ jobs:
       - shell: freebsd {0}
         run: git clone https://github.com/qemu/qemu
       - run: echo "connect with 'ssh freebsd'"
-      - uses: owenthereal/action-upterm@v2
+      - &upterm
+        uses: owenthereal/action-upterm@v2
         with:
           limit-access-to-actor: true
           full-access: true
       # second session, in case first one was exited by mistake
-      - uses: owenthereal/action-upterm@v2
-        with:
-          limit-access-to-actor: true
-          full-access: true
+      - *upterm
 
   debug-x86_64-macos-15-intel:
     runs-on: macos-15-intel
@@ -38,15 +36,9 @@ jobs:
       - run: echo 'export PATH="$(brew --prefix bison)/bin:$PATH"' >> ~/.zshrc
       - run: brew install --quiet arm-none-eabi-gcc aarch64-elf-gcc i686-elf-gcc m68k-elf-gcc riscv64-elf-gcc x86_64-elf-gcc gdb
       - run: git clone https://github.com/qemu/qemu
-      - uses: owenthereal/action-upterm@v2
-        with:
-          limit-access-to-actor: true
-          full-access: true
+      - *upterm
       # second session, in case first one was exited by mistake
-      - uses: owenthereal/action-upterm@v2
-        with:
-          limit-access-to-actor: true
-          full-access: true
+      - *upterm
 
   debug-x86_64-netbsd:
     runs-on: ubuntu-26.04
@@ -60,15 +52,9 @@ jobs:
       - shell: netbsd {0}
         run: git clone https://github.com/qemu/qemu
       - run: echo "connect with 'ssh netbsd'"
-      - uses: owenthereal/action-upterm@v2
-        with:
-          limit-access-to-actor: true
-          full-access: true
+      - *upterm
       # second session, in case first one was exited by mistake
-      - uses: owenthereal/action-upterm@v2
-        with:
-          limit-access-to-actor: true
-          full-access: true
+      - *upterm
 
   debug-x86_64-openbsd:
     runs-on: ubuntu-26.04
@@ -85,15 +71,9 @@ jobs:
       - shell: openbsd {0}
         run: git clone https://github.com/qemu/qemu
       - run: echo "connect with 'ssh openbsd'"
-      - uses: owenthereal/action-upterm@v2
-        with:
-          limit-access-to-actor: true
-          full-access: true
+      - *upterm
       # second session, in case first one was exited by mistake
-      - uses: owenthereal/action-upterm@v2
-        with:
-          limit-access-to-actor: true
-          full-access: true
+      - *upterm
 
   debug-x86_64-ubuntu-2604:
     runs-on: ubuntu-26.04
@@ -101,15 +81,9 @@ jobs:
       - run: sudo sed -i 's/deb$/deb deb-src/' /etc/apt/sources.list.d/ubuntu.sources
       - run: sudo apt update && sudo apt build-dep --arch-only -y qemu && sudo apt install -y bison flex
       - run: git clone https://github.com/qemu/qemu
-      - uses: owenthereal/action-upterm@v2
-        with:
-          limit-access-to-actor: true
-          full-access: true
+      - *upterm
       # second session, in case first one was exited by mistake
-      - uses: owenthereal/action-upterm@v2
-        with:
-          limit-access-to-actor: true
-          full-access: true
+      - *upterm
 
   debug-windows:
     strategy:
@@ -156,15 +130,9 @@ jobs:
       - run: pushd ./MINGW-packages/mingw-w64-qemu && (makepkg --syncdeps --nobuild --noprepare --noconfirm --skippgpcheck PKGBUILD || true) && popd
       - run: echo 'if [ $MSYSTEM != ${{matrix.sys}} ]; then MSYSTEM=${{matrix.sys}} bash -l; fi;' >> ~/.bashrc
       - run: git clone https://github.com/qemu/qemu
-      - uses: owenthereal/action-upterm@v2
-        with:
-          limit-access-to-actor: true
-          full-access: true
+      - *upterm
       # second session, in case first one was exited by mistake
-      - uses: owenthereal/action-upterm@v2
-        with:
-          limit-access-to-actor: true
-          full-access: true
+      - *upterm
 
   debug-aarch64-macos-26:
     runs-on: macos-26
@@ -174,15 +142,9 @@ jobs:
       - run: echo 'export PATH="$(brew --prefix bison)/bin:$PATH"' >> ~/.zshrc
       - run: brew install --quiet arm-none-eabi-gcc aarch64-elf-gcc i686-elf-gcc m68k-elf-gcc riscv64-elf-gcc x86_64-elf-gcc gdb
       - run: git clone https://github.com/qemu/qemu
-      - uses: owenthereal/action-upterm@v2
-        with:
-          limit-access-to-actor: true
-          full-access: true
+      - *upterm
       # second session, in case first one was exited by mistake
-      - uses: owenthereal/action-upterm@v2
-        with:
-          limit-access-to-actor: true
-          full-access: true
+      - *upterm
 
   debug-aarch64-ubuntu-2604:
     runs-on: ubuntu-26.04-arm
@@ -190,12 +152,6 @@ jobs:
       - run: sudo sed -i 's/deb$/deb deb-src/' /etc/apt/sources.list.d/ubuntu.sources
       - run: sudo apt update && sudo apt build-dep --arch-only -y qemu && sudo apt install -y bison flex
       - run: git clone https://github.com/qemu/qemu
-      - uses: owenthereal/action-upterm@v2
-        with:
-          limit-access-to-actor: true
-          full-access: true
+      - *upterm
       # second session, in case first one was exited by mistake
-      - uses: owenthereal/action-upterm@v2
-        with:
-          limit-access-to-actor: true
-          full-access: true
+      - *upterm
