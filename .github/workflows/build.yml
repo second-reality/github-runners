@@ -20,7 +20,9 @@ jobs:
       - shell: freebsd {0}
         run: git clone https://github.com/qemu/qemu
       - run: echo "connect with 'ssh freebsd'"
-      - uses: mxschmitt/action-tmate@v3
+      - uses: owenthereal/action-upterm@v2
+        with:
+          limit-access-to-actor: true
 
   debug-x86_64-macos-15-intel:
     runs-on: macos-15-intel
@@ -28,7 +30,9 @@ jobs:
       - run: brew uninstall cmake # conflict with install command below
       - run: brew install --quiet $(env HOMEBREW_NO_ENV_HINTS=1 brew deps --include-build qemu)
       - run: git clone https://github.com/qemu/qemu
-      - uses: mxschmitt/action-tmate@v3
+      - uses: owenthereal/action-upterm@v2
+        with:
+          limit-access-to-actor: true
 
   debug-x86_64-netbsd:
     runs-on: ubuntu-latest
@@ -42,7 +46,9 @@ jobs:
       - shell: netbsd {0}
         run: git clone https://github.com/qemu/qemu
       - run: echo "connect with 'ssh netbsd'"
-      - uses: mxschmitt/action-tmate@v3
+      - uses: owenthereal/action-upterm@v2
+        with:
+          limit-access-to-actor: true
 
   debug-x86_64-openbsd:
     runs-on: ubuntu-latest
@@ -59,7 +65,9 @@ jobs:
       - shell: openbsd {0}
         run: git clone https://github.com/qemu/qemu
       - run: echo "connect with 'ssh openbsd'"
-      - uses: mxschmitt/action-tmate@v3
+      - uses: owenthereal/action-upterm@v2
+        with:
+          limit-access-to-actor: true
 
   debug-x86_64-ubuntu-2404:
     runs-on: ubuntu-24.04
@@ -67,7 +75,9 @@ jobs:
       - run: sudo sed -i 's/deb$/deb deb-src/' /etc/apt/sources.list.d/ubuntu.sources
       - run: sudo apt update && sudo apt build-dep --arch-only -y qemu
       - run: git clone https://github.com/qemu/qemu
-      - uses: mxschmitt/action-tmate@v3
+      - uses: owenthereal/action-upterm@v2
+        with:
+          limit-access-to-actor: true
 
   debug-windows:
     strategy:
@@ -91,11 +101,14 @@ jobs:
       run:
         shell: msys2 {0}
     steps:
+      # action-upterm expects msys2 in C:/msys64, move preinstalled one away
+      - shell: pwsh
+        run: if (Test-Path C:\msys64) { Rename-Item C:\msys64 C:\msys64.orig }
       - uses: msys2/setup-msys2@v2
         with:
           update: true
           msystem: ${{matrix.sys}}
-          location: C:/m/
+          location: C:/
       - run: >
           pacman -S --noconfirm base-devel binutils bison curl diffutils flex git grep make sed
           ${MINGW_PACKAGE_PREFIX}-toolchain
@@ -114,9 +127,9 @@ jobs:
       - run: pushd ./MINGW-packages/mingw-w64-qemu && (makepkg --syncdeps --nobuild --noprepare --noconfirm --skippgpcheck PKGBUILD || true) && popd
       - run: echo 'if [ $MSYSTEM != ${{matrix.sys}} ]; then MSYSTEM=${{matrix.sys}} bash -l; fi;' >> ~/.bashrc
       - run: git clone https://github.com/qemu/qemu
-      - uses: mxschmitt/action-tmate@v3
+      - uses: owenthereal/action-upterm@v2
         with:
-          msys2-location: C:/m/msys64
+          limit-access-to-actor: true
 
   debug-aarch64-macos-26:
     runs-on: macos-26
@@ -124,7 +137,9 @@ jobs:
       - run: brew uninstall cmake # conflict with install command below
       - run: brew install --quiet $(env HOMEBREW_NO_ENV_HINTS=1 brew deps --include-build qemu)
       - run: git clone https://github.com/qemu/qemu
-      - uses: mxschmitt/action-tmate@v3
+      - uses: owenthereal/action-upterm@v2
+        with:
+          limit-access-to-actor: true
 
   debug-aarch64-ubuntu-2404:
     runs-on: ubuntu-24.04-arm
@@ -132,4 +147,6 @@ jobs:
       - run: sudo sed -i 's/deb$/deb deb-src/' /etc/apt/sources.list.d/ubuntu.sources
       - run: sudo apt update && sudo apt build-dep --arch-only -y qemu
       - run: git clone https://github.com/qemu/qemu
-      - uses: mxschmitt/action-tmate@v3
+      - uses: owenthereal/action-upterm@v2
+        with:
+          limit-access-to-actor: true
