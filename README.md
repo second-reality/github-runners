@@ -26,7 +26,7 @@ Supported x86_64 runners:
 - netbsd (using [netbsd-vm](https://github.com/vmactions/netbsd-vm))
 - openbsd (using [openbsd-vm](https://github.com/vmactions/openbsd-vm))
 - ubuntu-26.04
-- windows-2025 (msys2 mingw64, ucrt64 and clang64 environments)
+- windows-2025 (msys2 ucrt64 and clang64 environments)
 
 Supported arm64 runners:
 - ubuntu-26.04-arm

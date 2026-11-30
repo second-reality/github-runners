@@ -90,9 +90,6 @@ jobs:
           - sys: CLANG64
             image: windows-2025
             arch: x64
-          - sys: MINGW64
-            image: windows-2025
-            arch: x64
           - sys: CLANGARM64
             image: windows-11-arm
             arch: arm64
