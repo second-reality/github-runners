@@ -16,10 +16,6 @@ public runners, with ssh access to them using [action-upterm](https://github.com
 **NOTE: for bsd runners, you get an access to linux runner, and need to
 use `ssh freebsd`, `ssh netbsd` or `ssh openbsd` to access VM.**
 
-**NOTE: for windows runners, upterm starts a MINGW64 shell by default, which is
-switched automatically to the correct environment. If it's not the case, use
-`bash` (without parameters) another time.**
-
 Supported x86_64 runners:
 - freebsd (using [freebsd-vm](https://github.com/vmactions/freebsd-vm))
 - macos-15-intel
