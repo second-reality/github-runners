@@ -25,11 +25,11 @@ Supported x86_64 runners:
 - macos-15-intel
 - netbsd (using [netbsd-vm](https://github.com/vmactions/netbsd-vm))
 - openbsd (using [openbsd-vm](https://github.com/vmactions/openbsd-vm))
-- ubuntu-24.04
+- ubuntu-26.04
 - windows-2025 (msys2 mingw64, ucrt64 and clang64 environments)
 
 Supported arm64 runners:
-- ubuntu-24.04-arm
+- ubuntu-26.04-arm
 - macos-26
 - windows-11-arm (msys2 clangarm64 environment)
 

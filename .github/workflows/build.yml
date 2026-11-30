@@ -9,14 +9,14 @@ concurrency:
 # dependencies: https://gitlab.com/qemu-project/qemu/-/tree/master/tests/vm
 jobs:
   debug-x86_64-freebsd:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     steps:
       - uses: vmactions/freebsd-vm@v1
         with:
           copyback: false
-          release: "14.3"
+          release: "15.1"
       - shell: freebsd {0}
-        run: pkg update && pkg install -y git gcc gmake python pkgconf pixman bison glib ninja
+        run: set -ex && export IGNORE_OSVERSION=yes && pkg update && pkg install -y git gcc gmake python pkgconf pixman bison glib ninja
       - shell: freebsd {0}
         run: git clone https://github.com/qemu/qemu
       - run: echo "connect with 'ssh freebsd'"
@@ -35,7 +35,7 @@ jobs:
           limit-access-to-actor: true
 
   debug-x86_64-netbsd:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     steps:
       - uses: vmactions/netbsd-vm@v1
         with:
@@ -51,12 +51,12 @@ jobs:
           limit-access-to-actor: true
 
   debug-x86_64-openbsd:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     steps:
       - uses: vmactions/openbsd-vm@v1
         with:
           copyback: false
-          release: "7.7"
+          release: "7.8"
       # move root home to /home, which has all disk space
       - shell: openbsd {0}
         run: mv /root/ /home/ && ln -s /home/root/ /root
@@ -69,8 +69,8 @@ jobs:
         with:
           limit-access-to-actor: true
 
-  debug-x86_64-ubuntu-2404:
-    runs-on: ubuntu-24.04
+  debug-x86_64-ubuntu-2604:
+    runs-on: ubuntu-26.04
     steps:
       - run: sudo sed -i 's/deb$/deb deb-src/' /etc/apt/sources.list.d/ubuntu.sources
       - run: sudo apt update && sudo apt build-dep --arch-only -y qemu
@@ -141,8 +141,8 @@ jobs:
         with:
           limit-access-to-actor: true
 
-  debug-aarch64-ubuntu-2404:
-    runs-on: ubuntu-24.04-arm
+  debug-aarch64-ubuntu-2604:
+    runs-on: ubuntu-26.04-arm
     steps:
       - run: sudo sed -i 's/deb$/deb deb-src/' /etc/apt/sources.list.d/ubuntu.sources
       - run: sudo apt update && sudo apt build-dep --arch-only -y qemu
