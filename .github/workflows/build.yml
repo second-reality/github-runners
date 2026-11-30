@@ -23,10 +23,12 @@ jobs:
       - uses: owenthereal/action-upterm@v2
         with:
           limit-access-to-actor: true
+          full-access: true
       # second session, in case first one was exited by mistake
       - uses: owenthereal/action-upterm@v2
         with:
           limit-access-to-actor: true
+          full-access: true
 
   debug-x86_64-macos-15-intel:
     runs-on: macos-15-intel
@@ -39,10 +41,12 @@ jobs:
       - uses: owenthereal/action-upterm@v2
         with:
           limit-access-to-actor: true
+          full-access: true
       # second session, in case first one was exited by mistake
       - uses: owenthereal/action-upterm@v2
         with:
           limit-access-to-actor: true
+          full-access: true
 
   debug-x86_64-netbsd:
     runs-on: ubuntu-26.04
@@ -59,10 +63,12 @@ jobs:
       - uses: owenthereal/action-upterm@v2
         with:
           limit-access-to-actor: true
+          full-access: true
       # second session, in case first one was exited by mistake
       - uses: owenthereal/action-upterm@v2
         with:
           limit-access-to-actor: true
+          full-access: true
 
   debug-x86_64-openbsd:
     runs-on: ubuntu-26.04
@@ -82,10 +88,12 @@ jobs:
       - uses: owenthereal/action-upterm@v2
         with:
           limit-access-to-actor: true
+          full-access: true
       # second session, in case first one was exited by mistake
       - uses: owenthereal/action-upterm@v2
         with:
           limit-access-to-actor: true
+          full-access: true
 
   debug-x86_64-ubuntu-2604:
     runs-on: ubuntu-26.04
@@ -96,10 +104,12 @@ jobs:
       - uses: owenthereal/action-upterm@v2
         with:
           limit-access-to-actor: true
+          full-access: true
       # second session, in case first one was exited by mistake
       - uses: owenthereal/action-upterm@v2
         with:
           limit-access-to-actor: true
+          full-access: true
 
   debug-windows:
     strategy:
@@ -149,10 +159,12 @@ jobs:
       - uses: owenthereal/action-upterm@v2
         with:
           limit-access-to-actor: true
+          full-access: true
       # second session, in case first one was exited by mistake
       - uses: owenthereal/action-upterm@v2
         with:
           limit-access-to-actor: true
+          full-access: true
 
   debug-aarch64-macos-26:
     runs-on: macos-26
@@ -165,10 +177,12 @@ jobs:
       - uses: owenthereal/action-upterm@v2
         with:
           limit-access-to-actor: true
+          full-access: true
       # second session, in case first one was exited by mistake
       - uses: owenthereal/action-upterm@v2
         with:
           limit-access-to-actor: true
+          full-access: true
 
   debug-aarch64-ubuntu-2604:
     runs-on: ubuntu-26.04-arm
@@ -179,7 +193,9 @@ jobs:
       - uses: owenthereal/action-upterm@v2
         with:
           limit-access-to-actor: true
+          full-access: true
       # second session, in case first one was exited by mistake
       - uses: owenthereal/action-upterm@v2
         with:
           limit-access-to-actor: true
+          full-access: true
